@@ -1,0 +1,8 @@
+host/.venv/
+host/config.json
+host/host.log
+__pycache__/
+*.pyc
+.DS_Store
+# Extension private key: never commit
+key.pem

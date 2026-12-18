@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Download video</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <section id="current" aria-live="polite">
+      <!-- States: loading / ready / message -->
+      <div id="state-loading" class="state">
+        <div class="thumb skeleton"></div>
+        <p class="hint">Looking for a video on this page…</p>
+      </div>
+
+      <div id="state-message" class="state" hidden>
+        <h1 id="msg-title"></h1>
+        <p id="msg-body" class="hint"></p>
+        <pre id="msg-code" hidden></pre>
+      </div>
+
+      <div id="state-ready" class="state" hidden>
+        <figure class="thumb">
+          <img id="thumb" alt="">
+          <span id="duration" class="duration" hidden></span>
+        </figure>
+        <h1 id="title"></h1>
+        <p id="uploader" class="hint"></p>
+
+        <fieldset class="formats">
+          <legend>Quality</legend>
+          <div id="format-options" class="chips"></div>
+        </fieldset>
+
+        <button id="download" class="primary" type="button">Download</button>
+      </div>
+    </section>
+
+    <section id="jobs-section" hidden>
+      <header class="jobs-head">
+        <h2>Downloads</h2>
+        <button id="clear" class="link" type="button">Clear finished</button>
+      </header>
+      <ul id="jobs"></ul>
+    </section>
+  </main>
+
+  <template id="job-template">
+    <li class="job">
+      <div class="job-top">
+        <span class="job-title"></span>
+        <span class="job-label"></span>
+      </div>
+      <div class="bar"><span></span></div>
+      <div class="job-bottom">
+        <span class="job-status"></span>
+        <span class="job-actions">
+          <button class="link job-cancel" type="button">Cancel</button>
+          <button class="link job-reveal" type="button">Show in Finder</button>
+          <button class="link job-remove" type="button" aria-label="Remove from list">Remove</button>
+        </span>
+      </div>
+    </li>
+  </template>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
